@@ -1,51 +1,79 @@
 const programs = [
   {
     id: "accounting",
-    title: "Accounting (B.S. / B.A.)",
+    title: "Accounting",
+    degree: "B.S. or B.A.",
     category: "business",
     categoryLabel: "Business & Finance",
     image: "accounting.jpg",
-    imageAlt: "Students working on accounting and financial spreadsheets",
+    imageAlt: "Students reviewing financial and accounting reports",
     subtitle: "Financial Reporting, Auditing & Tax",
-    summary:
-      "Build a strong foundation in financial accounting, managerial decision-making, auditing, and taxation. Prepares students for corporate finance roles, public accounting, and graduate CPA pathways.",
-    url: "https://www.columbiasc.edu/academics/undergraduate-degrees"
+    overview:
+      "Master financial accounting, auditing, taxation, and managerial cost analysis through small classes and applied case studies.",
+    tracks: [
+      "Corporate & Public Accounting",
+      "Auditing & Assurance",
+      "Taxation & Financial Analysis"
+    ],
+    careers: "CPA Track, Staff Accountant, Financial Analyst, Internal Auditor",
+    url: "https://www.columbiasc.edu/academics/undergraduate/accounting"
   },
   {
     id: "business-admin",
-    title: "Business Administration (B.S. / B.A.)",
+    title: "Business Administration",
+    degree: "B.S. or B.A.",
     category: "business",
     categoryLabel: "Business & Finance",
     image: "business.jpg",
-    imageAlt: "Columbia College business students collaborating on a project",
-    subtitle: "Management, Marketing & Strategy",
-    summary:
-      "Explore organizational leadership, marketing strategy, operations, and business analytics through small, discussion-driven classes and real-world case projects with Midlands organizations.",
-    url: "https://www.columbiasc.edu/academics/undergraduate-degrees"
+    imageAlt: "Columbia College business students collaborating on strategy",
+    subtitle: "Global Strategic Leadership, Marketing & Analytics",
+    overview:
+      "Develop leadership, strategic management, marketing, and operational decision-making skills connected to Midlands businesses.",
+    tracks: [
+      "Global Strategic Leadership",
+      "Marketing & Brand Strategy",
+      "Business Analytics & Operations"
+    ],
+    careers: "Operations Manager, Marketing Coordinator, Business Analyst, Entrepreneur",
+    url: "https://www.columbiasc.edu/academics/undergraduate/business-administration-global-strategic-leadership"
   },
   {
     id: "cis",
-    title: "Computer Information Systems (B.S.)",
+    title: "Computer Information Systems",
+    degree: "B.S.",
     category: "tech",
     categoryLabel: "Technology & Data",
     image: "cis.jpg",
-    imageAlt: "Student coding and designing a web interface on a laptop",
-    subtitle: "Software Development, Databases & Cyber Security",
-    summary:
-      "Combine programming, web development, database systems, and information security with practical business problem-solving to build software and digital tools for modern organizations.",
-    url: "https://www.columbiasc.edu/academics/undergraduate-degrees"
+    imageAlt: "Student coding and testing software on a laptop",
+    subtitle: "Programming, Databases & Cyber Security",
+    overview:
+      "Pair software development, web programming, and database architecture with enterprise IT security and business workflows.",
+    tracks: [
+      "Software & Web Development",
+      "Cyber Security & Network Defense",
+      "Database Systems & IT Management"
+    ],
+    careers: "Software Developer, Systems Analyst, Information Security Specialist, Web Developer",
+    url: "https://www.columbiasc.edu/academics/undergraduate/computer-information-systems"
   },
   {
     id: "communication",
-    title: "Communication (B.A.)",
+    title: "Communication & Media Studies",
+    degree: "B.A.",
     category: "comm",
     categoryLabel: "Communication & Leadership",
     image: "communication.jpg",
-    imageAlt: "Students practicing public speaking and media communication",
+    imageAlt: "Students practicing media communication and public speaking",
     subtitle: "Public Relations, Digital Media & Leadership",
-    summary:
-      "Develop persuasive writing, public speaking, digital storytelling, and strategic communication skills tailored for leadership roles in business, nonprofits, and media.",
-    url: "https://www.columbiasc.edu/academics/undergraduate-degrees"
+    overview:
+      "Build persuasive public speaking, strategic writing, digital media production, and organizational leadership capabilities.",
+    tracks: [
+      "Strategic Communication & PR",
+      "Digital Media & Storytelling",
+      "Organizational & Public Leadership"
+    ],
+    careers: "Public Relations Specialist, Digital Content Strategist, Corporate Communications, Media Coordinator",
+    url: "https://www.columbiasc.edu/academics/undergraduate/culture-media-studies"
   }
 ];
 
@@ -60,11 +88,27 @@ let searchQuery = "";
 function renderPrograms() {
   if (!programGrid) return;
 
+  const query = searchQuery.trim().toLowerCase();
+
   const filtered = programs.filter((program) => {
     const matchesCategory =
-      activeCategory === "all" || program.category === activeCategory;
-    const haystack = `${program.title} ${program.subtitle} ${program.summary} ${program.categoryLabel}`.toLowerCase();
-    const matchesSearch = haystack.includes(searchQuery.trim().toLowerCase());
+      activeCategory === "all" ||
+      program.category === activeCategory ||
+      program.id === activeCategory;
+
+    const haystack = [
+      program.title,
+      program.degree,
+      program.subtitle,
+      program.overview,
+      program.categoryLabel,
+      program.careers,
+      ...program.tracks
+    ]
+      .join(" ")
+      .toLowerCase();
+
+    const matchesSearch = !query || haystack.includes(query);
     return matchesCategory && matchesSearch;
   });
 
@@ -83,7 +127,14 @@ function renderPrograms() {
     card.setAttribute("tabindex", "0");
     card.setAttribute("role", "button");
     card.setAttribute("aria-pressed", "false");
-    card.setAttribute("aria-label", `${program.title}. Click or press Enter to flip for details.`);
+    card.setAttribute(
+      "aria-label",
+      `${program.title} (${program.degree}). Click or press Enter to flip for concentrations and career paths.`
+    );
+
+    const trackItems = program.tracks
+      .map((track) => `<li style="margin-bottom: 0.22rem;">${track}</li>`)
+      .join("");
 
     card.innerHTML = `
       <div class="flip-card-inner">
@@ -98,18 +149,25 @@ function renderPrograms() {
           </div>
           <div class="card-front-body">
             <div>
-              <h3>${program.title}</h3>
+              <h3>${program.title} <span style="font-weight: 600; font-size: 0.95rem; color: var(--purple);">(${program.degree})</span></h3>
               <p class="card-sub">${program.subtitle}</p>
             </div>
-            <span class="flip-prompt">Click to see program details &rarr;</span>
+            <span class="flip-prompt">Click to view tracks &amp; careers &rarr;</span>
           </div>
         </div>
 
         <div class="flip-card-back">
-          <div>
-            <span class="card-tag" style="background: rgba(255,255,255,0.18); color: #fff; margin-bottom: 0.65rem;">${program.categoryLabel}</span>
-            <h3 style="font-size: 1.15rem; margin-bottom: 0.5rem;">${program.title}</h3>
-            <p>${program.summary}</p>
+          <div style="overflow-y: auto; padding-right: 0.2rem;">
+            <span class="card-tag" style="background: rgba(255,255,255,0.18); color: #fff; margin-bottom: 0.5rem;">${program.degree} &bull; ${program.categoryLabel}</span>
+            <h3 style="font-size: 1.12rem; margin-bottom: 0.35rem;">${program.title}</h3>
+            <p style="margin-bottom: 0.55rem;">${program.overview}</p>
+            <div style="font-size: 0.8rem; margin-bottom: 0.5rem;">
+              <strong style="display: block; text-transform: uppercase; letter-spacing: 0.6px; font-size: 0.72rem; opacity: 0.9; margin-bottom: 0.2rem;">Focus Areas &amp; Study Tracks:</strong>
+              <ul style="padding-left: 1.1rem; margin: 0;">
+                ${trackItems}
+              </ul>
+            </div>
+            <p style="font-size: 0.8rem; opacity: 0.95;"><strong>Career Paths:</strong> ${program.careers}</p>
           </div>
           <div class="back-actions">
             <a
@@ -117,7 +175,7 @@ function renderPrograms() {
               target="_blank"
               rel="noopener noreferrer"
               class="learn-more-btn"
-            >Learn More &rarr;</a>
+            >Program Details &rarr;</a>
             <button type="button" class="flip-back-btn">&larr; Flip Back</button>
           </div>
         </div>
