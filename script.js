@@ -9,13 +9,13 @@ const programs = [
     imageAlt: "Students reviewing financial and accounting reports",
     subtitle: "Financial Reporting, Auditing & Tax",
     overview:
-      "Master financial accounting, auditing, taxation, and managerial cost analysis through small classes and applied case studies.",
+      "Build core skills in financial reporting, auditing, tax, and cost analysis through applied case work.",
     tracks: [
       "Corporate & Public Accounting",
       "Auditing & Assurance",
       "Taxation & Financial Analysis"
     ],
-    careers: "CPA Track, Staff Accountant, Financial Analyst, Internal Auditor",
+    careers: "CPA Track, Staff Accountant, Financial Analyst, Auditor",
     url: "https://www.columbiasc.edu/academics/undergraduate/accounting"
   },
   {
@@ -28,13 +28,13 @@ const programs = [
     imageAlt: "Columbia College business students collaborating on strategy",
     subtitle: "Global Strategic Leadership, Marketing & Analytics",
     overview:
-      "Develop leadership, strategic management, marketing, and operational decision-making skills connected to Midlands businesses.",
+      "Develop leadership, strategy, marketing, and operations skills with real-world business projects.",
     tracks: [
       "Global Strategic Leadership",
       "Marketing & Brand Strategy",
       "Business Analytics & Operations"
     ],
-    careers: "Operations Manager, Marketing Coordinator, Business Analyst, Entrepreneur",
+    careers: "Operations Manager, Marketing Lead, Business Analyst, Founder",
     url: "https://www.columbiasc.edu/academics/undergraduate/business-administration-global-strategic-leadership"
   },
   {
@@ -47,13 +47,13 @@ const programs = [
     imageAlt: "Student coding and testing software on a laptop",
     subtitle: "Programming, Databases & Cyber Security",
     overview:
-      "Pair software development, web programming, and database architecture with enterprise IT security and business workflows.",
+      "Combine software development, web systems, databases, and cyber security with business workflows.",
     tracks: [
       "Software & Web Development",
       "Cyber Security & Network Defense",
       "Database Systems & IT Management"
     ],
-    careers: "Software Developer, Systems Analyst, Information Security Specialist, Web Developer",
+    careers: "Software Developer, Systems Analyst, Security Specialist, Web Dev",
     url: "https://www.columbiasc.edu/academics/undergraduate/computer-information-systems"
   },
   {
@@ -66,13 +66,13 @@ const programs = [
     imageAlt: "Students practicing media communication and public speaking",
     subtitle: "Public Relations, Digital Media & Leadership",
     overview:
-      "Build persuasive public speaking, strategic writing, digital media production, and organizational leadership capabilities.",
+      "Strengthen public speaking, strategic writing, media production, and leadership for modern teams.",
     tracks: [
       "Strategic Communication & PR",
       "Digital Media & Storytelling",
       "Organizational & Public Leadership"
     ],
-    careers: "Public Relations Specialist, Digital Content Strategist, Corporate Communications, Media Coordinator",
+    careers: "PR Specialist, Content Strategist, Media Coordinator, Comms Lead",
     url: "https://www.columbiasc.edu/academics/undergraduate/culture-media-studies"
   }
 ];
@@ -133,7 +133,7 @@ function renderPrograms() {
     );
 
     const trackItems = program.tracks
-      .map((track) => `<li style="margin-bottom: 0.22rem;">${track}</li>`)
+      .map((track) => `<li style="margin-bottom: 0.1rem; line-height: 1.25;">${track}</li>`)
       .join("");
 
     card.innerHTML = `
@@ -156,20 +156,20 @@ function renderPrograms() {
           </div>
         </div>
 
-        <div class="flip-card-back">
-          <div style="overflow-y: auto; padding-right: 0.2rem;">
-            <span class="card-tag" style="background: rgba(255,255,255,0.18); color: #fff; margin-bottom: 0.5rem;">${program.degree} &bull; ${program.categoryLabel}</span>
-            <h3 style="font-size: 1.12rem; margin-bottom: 0.35rem;">${program.title}</h3>
-            <p style="margin-bottom: 0.55rem;">${program.overview}</p>
-            <div style="font-size: 0.8rem; margin-bottom: 0.5rem;">
-              <strong style="display: block; text-transform: uppercase; letter-spacing: 0.6px; font-size: 0.72rem; opacity: 0.9; margin-bottom: 0.2rem;">Focus Areas &amp; Study Tracks:</strong>
-              <ul style="padding-left: 1.1rem; margin: 0;">
+        <div class="flip-card-back" style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.45rem;">
+          <div>
+            <span class="card-tag" style="background: rgba(255,255,255,0.18); color: #fff; margin-bottom: 0.35rem; font-size: 0.72rem; padding: 0.18rem 0.5rem;">${program.degree} &bull; ${program.categoryLabel}</span>
+            <h3 style="font-size: 1.05rem; margin-bottom: 0.25rem; line-height: 1.2;">${program.title}</h3>
+            <p style="margin-bottom: 0.38rem; font-size: 0.8rem; line-height: 1.32;">${program.overview}</p>
+            <div style="font-size: 0.76rem; margin-bottom: 0.35rem;">
+              <strong style="display: block; text-transform: uppercase; letter-spacing: 0.5px; font-size: 0.68rem; opacity: 0.9; margin-bottom: 0.12rem;">Study Tracks:</strong>
+              <ul style="padding-left: 1rem; margin: 0;">
                 ${trackItems}
               </ul>
             </div>
-            <p style="font-size: 0.8rem; opacity: 0.95;"><strong>Career Paths:</strong> ${program.careers}</p>
+            <p style="font-size: 0.76rem; line-height: 1.3; margin: 0;"><strong>Career Paths:</strong> ${program.careers}</p>
           </div>
-          <div class="back-actions">
+          <div class="back-actions" style="margin-top: 0.2rem;">
             <a
               href="${program.url}"
               target="_blank"
