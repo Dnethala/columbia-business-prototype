@@ -193,7 +193,7 @@ input:focus-visible,
   z-index: 1;
   min-height: 82vh;
   background-color: var(--purple-dark);
-  background-image: url("images/campus-hero.jpg");
+  background-image: url("campus-hero.jpg");
   background-size: cover;
   background-position: center 40%;
   display: flex;
