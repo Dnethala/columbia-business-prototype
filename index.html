@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Business, Leadership, and Communication | Columbia College</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="utility-bar">
+    <div class="container utility-flex">
+      <span class="utility-phone">800.277.1301 &bull; 1301 Columbia College Drive, Columbia, SC</span>
+      <div class="utility-links">
+        <a href="https://www.columbiasc.edu/admissions/visit" target="_blank" rel="noopener noreferrer">Visit</a>
+        <a href="https://www.columbiasc.edu/admissions/request-information" target="_blank" rel="noopener noreferrer">Get Info</a>
+        <a href="https://www.columbiasc.edu/admissions/apply" target="_blank" rel="noopener noreferrer" class="utility-apply">Apply</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-flex">
+      <a href="#" class="brand-logo-link" aria-label="Columbia College Home">
+        <img
+          src="images/cc-logo.png"
+          alt="Columbia College Logo"
+          class="cc-logo-img"
+          onerror="this.style.display='none';"
+        >
+        <div class="brand-text">
+          <span class="college-name">COLUMBIA COLLEGE</span>
+          <span class="dept-title">School of Business, Leadership &amp; Communication</span>
+        </div>
+      </a>
+
+      <nav aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a href="#about-school">Overview</a></li>
+          <li><a href="#fields">Fields of Study</a></li>
+          <li><a href="#why-columbia-college">Why Columbia College</a></li>
+          <li><a href="#women-in-business">Women in Business</a></li>
+          <li><a href="#student-experience">Student Experience</a></li>
+          <li><a href="#careers">Careers</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-banner">
+      <div class="hero-overlay">
+        <div class="container hero-content">
+          <span class="hero-kicker">School of Business, Leadership &amp; Communication</span>
+          <h1 class="hero-headline">
+            Explore a business major and meet the people who’ll help you decide what comes next.
+          </h1>
+          <p class="hero-sub">
+            Study in small classes in Columbia, SC, work directly with faculty advisors, and test your ideas on real projects before graduation.
+          </p>
+          <p class="hero-scroll-hint">Scroll down to explore programs &darr;</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="page-sheet">
+      <section id="about-school" class="school-intro-section">
+        <div class="container">
+          <div class="school-intro-card">
+            <div class="school-intro-copy">
+              <span class="section-tag">Welcome</span>
+              <h2>Welcome to the School of Business, Leadership, and Communication</h2>
+              <p>
+                Whether you are interested in accounting, business administration, computer information systems, or communication, our programs pair small class sizes with hands-on projects and direct faculty advising. Compare majors below, see how classes connect to local organizations in Columbia, and take your next step.
+              </p>
+              <div class="intro-buttons">
+                <a href="https://www.columbiasc.edu/admissions/apply" target="_blank" rel="noopener noreferrer" class="btn btn-purple">Apply</a>
+                <a href="https://www.columbiasc.edu/admissions/visit" target="_blank" rel="noopener noreferrer" class="btn btn-light">Visit</a>
+                <a href="https://www.columbiasc.edu/admissions/request-information" target="_blank" rel="noopener noreferrer" class="btn btn-light">Get Info</a>
+              </div>
+            </div>
+
+            <div class="school-intro-photo">
+              <img
+                src="images/campus-intro.jpg"
+                alt="Columbia College classroom and students"
+                onerror="this.parentElement.classList.add('no-photo')"
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="fields" class="fields-section">
+        <div class="container">
+          <div class="section-heading">
+            <span class="section-tag">Academic Programs</span>
+            <h2>Fields of Study</h2>
+            <p>Filter by interest or search by keyword. Tap any degree card to flip it over for concentrations and official catalog links.</p>
+          </div>
+
+          <div class="controls-bar">
+            <div class="search-wrap">
+              <label for="program-search" class="sr-only">Search degrees</label>
+              <input
+                type="text"
+                id="program-search"
+                placeholder="Search degrees or focus areas (e.g., Cyber Security, Marketing, Accounting)..."
+              >
+            </div>
+
+            <div class="filter-group" role="group" aria-label="Filter programs by category">
+              <button type="button" class="filter-btn active" data-category="all">All Fields</button>
+              <button type="button" class="filter-btn" data-category="Business">Business &amp; Finance</button>
+              <button type="button" class="filter-btn" data-category="Technology">Technology</button>
+              <button type="button" class="filter-btn" data-category="Communication">Communication</button>
+            </div>
+          </div>
+
+          <div id="program-grid" class="program-grid"></div>
+
+          <div id="no-results" class="no-results hidden">
+            <p>No degrees matched your search. Try another keyword or click <strong>All Fields</strong>.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="why-columbia-college" class="why-section">
+        <div class="container why-grid">
+          <div class="why-image-wrap">
+            <img
+              src="images/business-building.jpg"
+              alt="Columbia College campus building"
+              onerror="this.parentElement.classList.add('no-photo')"
+            >
+          </div>
+
+          <div class="why-copy">
+            <span class="section-tag">Why Columbia College</span>
+            <h2>Why Columbia College?</h2>
+            <p>
+              Students come to Columbia College for smaller classes, direct advising from faculty, and coursework tied to real organizations in the Midlands.
+            </p>
+            <ul class="promise-list">
+              <li><strong>One-on-One Faculty Advising:</strong> Work directly with business, accounting, and technology professors on classes and career plans.</li>
+              <li><strong>Focused Degree Tracks:</strong> Official degree concentrations alongside study topics like marketing, business analytics, and cyber security.</li>
+              <li><strong>On-Campus Business Community:</strong> Right on campus, students can take part in workshops and meet local business owners through the Women’s Business Center of South Carolina.</li>
+            </ul>
+            <a href="https://www.columbiasc.edu/academics/undergraduate-degrees" target="_blank" rel="noopener noreferrer" class="btn btn-purple">View Undergraduate Catalog &rarr;</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="women-in-business" class="wib-section">
+        <div class="container">
+          <div class="wib-card">
+            <div class="wib-copy">
+              <span class="section-tag">Women in Business</span>
+              <h2>Women's Business Center of South Carolina</h2>
+              <p>
+                Located right on the Columbia College campus, the Women's Business Center of South Carolina supports entrepreneurs and small business owners across the state through training, workshops, mentoring, and networking events. Students can attend sessions, hear from local founders, and see how small businesses operate up close.
+              </p>
+              <a href="https://www.columbiasc.edu/koala-community/columbia-community/womens-business-center" target="_blank" rel="noopener noreferrer" class="btn btn-purple">Learn More &rarr;</a>
+            </div>
+
+            <div class="wib-image-wrap">
+              <img
+                src="images/womens-business.jpg"
+                alt="Columbia College student smiling by bookshelves in campus library"
+                onerror="this.parentElement.classList.add('no-photo')"
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="student-experience" class="experience-section">
+        <div class="container">
+          <div class="section-heading">
+            <span class="section-tag">Inside the Classroom</span>
+            <h2>Student Experience &amp; Faculty</h2>
+            <p>A closer look at class projects, student work, and how advising works here.</p>
+          </div>
+
+          <div class="info-cards-grid">
+            <article class="info-card">
+              <span class="mini-label">Classroom Learning</span>
+              <h3>Marketing &amp; Strategy in Class</h3>
+              <p>
+                In our marketing classes, students look at how real brands reach their audiences, build campaign plans, and work within set budgets. You spend class time testing ideas and explaining why your strategy makes sense instead of just memorizing terms from a textbook.
+              </p>
+            </article>
+
+            <article class="info-card">
+              <span class="mini-label">Student Project Example</span>
+              <h3>Department Web Redesign Prototype</h3>
+              <p>
+                For a senior Computer Information Systems capstone, a Columbia College student compared peer university pages, tested early drafts with a freshman, and built this interactive site so prospective students can sort majors and find admissions links in one place.
+              </p>
+            </article>
+
+            <article class="info-card">
+              <span class="mini-label">Faculty Advising</span>
+              <h3>Direct Support From Your Professors</h3>
+              <p>
+                Because classes in the School of Business, Leadership, and Communication stay small, your professors actually know your name and career goals. Faculty help you pick concentrations, line up local internships in Columbia, and stay on track for graduation.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="careers" class="careers-section">
+        <div class="container">
+          <div class="careers-box">
+            <span class="section-tag">Classroom to Career</span>
+            <h2>Preparing for Internships &amp; Careers</h2>
+            <p>
+              Courses are built around practical decisions you can talk about in an interview. For example, in marketing classes, students are given a $1,000 budget to promote a movie and have to pitch and defend exactly where they would spend every dollar. Faculty advisors also help students connect their major to internships across Columbia's business, technology, and nonprofit sectors.
+            </p>
+            <div class="career-highlights">
+              <div class="career-item">
+                <strong>Real-Budget Class Projects</strong>
+                <span>Plan and defend a $1,000 movie promotion campaign, build financial models, or ship working software prototypes.</span>
+              </div>
+              <div class="career-item">
+                <strong>Local Internship Connections</strong>
+                <span>Apply classroom skills with organizations in downtown Columbia and throughout the Midlands.</span>
+              </div>
+              <div class="career-item">
+                <strong>Advising &amp; Career Prep</strong>
+                <span>Get one-on-one guidance on resumes, degree concentrations, and post-graduation pathways.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="contact" class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <span class="footer-brand">COLUMBIA COLLEGE</span>
+        <p class="footer-sub">School of Business, Leadership, and Communication</p>
+        <p class="footer-addr">1301 Columbia College Drive &bull; Columbia, SC 29203 &bull; 800.277.1301</p>
+      </div>
+      <div class="footer-right">
+        <a href="https://www.columbiasc.edu/" target="_blank" rel="noopener noreferrer">Official Page</a>
+        <a href="https://www.columbiasc.edu/admissions/visit" target="_blank" rel="noopener noreferrer">Visit</a>
+        <a href="https://www.columbiasc.edu/admissions/request-information" target="_blank" rel="noopener noreferrer">Get Info</a>
+        <a href="https://www.columbiasc.edu/admissions/apply" target="_blank" rel="noopener noreferrer">Apply</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
