@@ -41,7 +41,7 @@ const programs = [
     id: "cis",
     title: "Computer Information Systems",
     degree: "B.S.",
-    category: "tech",
+    category: "technology",
     categoryLabel: "Technology & Data",
     image: "cis.jpg",
     imageAlt: "Student coding and testing software on a laptop",
@@ -60,7 +60,7 @@ const programs = [
     id: "communication",
     title: "Communication & Media Studies",
     degree: "B.A.",
-    category: "comm",
+    category: "communication",
     categoryLabel: "Communication & Leadership",
     image: "communication.jpg",
     imageAlt: "Students practicing media communication and public speaking",
@@ -92,9 +92,7 @@ function renderPrograms() {
 
   const filtered = programs.filter((program) => {
     const matchesCategory =
-      activeCategory === "all" ||
-      program.category === activeCategory ||
-      program.id === activeCategory;
+      activeCategory === "all" || program.category === activeCategory;
 
     const haystack = [
       program.title,
@@ -212,7 +210,7 @@ filterButtons.forEach((button) => {
   button.addEventListener("click", () => {
     filterButtons.forEach((btn) => btn.classList.remove("active"));
     button.classList.add("active");
-    activeCategory = button.dataset.filter || "all";
+    activeCategory = (button.dataset.category || "all").toLowerCase();
     renderPrograms();
   });
 });
